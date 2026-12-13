@@ -971,8 +971,8 @@ const CONFIG = { app:"", github:"https://github.com/posthuman1st/thinking_memory
   const cursor=document.createElement('div'); cursor.className='tl-cursor'; rows.appendChild(cursor);
   function render(){
     const t=+range.value; date.textContent=monLong(t);
-    cursor.style.left='calc(110px + 12px + (100% - 122px) * '+(t/N)+')';
-    if(matchMedia('(max-width:620px)').matches)cursor.style.left='calc(84px + 12px + (100% - 96px) * '+(t/N)+')';
+    const trackStart=matchMedia('(max-width:620px)').matches?96:122;
+    cursor.style.left=(trackStart+(rows.clientWidth-trackStart)*(t/N))+'px';
     bars.forEach(([f,b])=>{const live=f.s<=t&&(f.e===null||t<f.e); b.classList.toggle('live',live); b.classList.toggle('future',f.s>t)});
     ans.innerHTML='';
     ROWS.forEach(r=>{
