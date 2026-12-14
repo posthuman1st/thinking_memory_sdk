@@ -1058,6 +1058,7 @@ const CONFIG = { app:"", github:"https://github.com/posthuman1st/thinking_memory
     return parts.length?`<div class="meta timing" title="Time inside the engine, by stage, in ms. Network and connection are not in it.">${parts.join(' · ')} ms</div>`:'';
   }
   function answerHTML(a,rtt){
+    a=a&&typeof a==='object'?a:{kind:'none'};
     if(a.kind==='none'||!(a.values||[]).length&&!a.evidence.length)
       return `<div class="a">${esc(a.text||"I don't know.")}</div><div class="meta"><span>${a.guess?'The engine found an answer but trusts it too little to say, so it tells you instead of guessing.':'Nothing in the graph answers that yet.'} Try a person, a place, a film or a company.</span></div>`;
     const steps=(a.steps||[]).length?`<div class="chain">${a.steps.map(t=>`<div class="row"><span class="n">›</span><span>${esc(t)}</span></div>`).join('')}</div>`:'';
